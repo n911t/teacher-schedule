@@ -1,4 +1,4 @@
-const CACHE_NAME = 'teacher-pwa-v1';
+const CACHE_NAME = 'teacher-pwa-v2';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png'];
 
 self.addEventListener('install', (event) => {
