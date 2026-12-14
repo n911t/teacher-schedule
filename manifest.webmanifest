@@ -1,7 +1,7 @@
 {
-  "name": "جدول المدرس",
+  "name": "جدول المدرس والإدارة",
   "short_name": "جدول المدرس",
-  "description": "تطبيق المدرس لمتابعة جدول الحصص، المواعيد، الامتحانات، الإجازات، والملاحظات.",
+  "description": "التطبيق الموحد للمعلم والمدير: متابعة جدول الحصص الأساسي والمؤقت، الحضور بالموقع، المباشر، الامتحانات، الإجازات والملاحظات.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -15,13 +15,25 @@
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
