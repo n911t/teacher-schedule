@@ -1,4 +1,4 @@
-const BUILD_VERSION = '202612141515-e5f60629af';
+const BUILD_VERSION = '202612151557-7a2008a4fe';
 const SHELL_CACHE = `teacher-pwa-shell-${BUILD_VERSION}`;
 const RUNTIME_CACHE = `teacher-pwa-runtime-${BUILD_VERSION}`;
 const MAX_RUNTIME_ENTRIES = 60;
@@ -31,7 +31,6 @@ self.addEventListener('message', (event) => {
 });
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
     (async () => {
       try {
@@ -47,6 +46,10 @@ self.addEventListener('install', (event) => {
         );
       } catch {
         // Ignore partial precache failure
+      }
+      // Only activate immediately on very first install (no active controller yet)
+      if (!self.registration.active) {
+        self.skipWaiting();
       }
     })()
   );
@@ -75,17 +78,20 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname === '/sw.js') return;
 
-  // Network-first for HTML page navigations so updates reach mobile/web users immediately
+  // Network-first for HTML page navigations so updates reach mobile/web users safely
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request, { cache: 'no-store' })
         .then((res) => {
           if (res && res.ok && res.type === 'basic') {
-            const copy = res.clone();
-            caches
-              .open(SHELL_CACHE)
-              .then((cache) => cache.put('./index.html', copy))
-              .catch(() => {});
+            const ct = res.headers.get('content-type') || '';
+            if (ct.includes('text/html')) {
+              const copy = res.clone();
+              caches
+                .open(SHELL_CACHE)
+                .then((cache) => cache.put('./index.html', copy))
+                .catch(() => {});
+            }
           }
           return res;
         })
@@ -96,20 +102,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with FIFO runtime cap for static assets, fonts, and icons
+  // Never serve cached HTML fallback for JS/CSS modules
+  const isCodeAsset = /\.(js|mjs|css)(\?|$)/i.test(url.pathname);
+
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((res) => {
+      if (cached) {
+        const cachedCt = cached.headers?.get('content-type') || '';
+        if (!isCodeAsset || !cachedCt.includes('text/html')) {
+          return cached;
+        }
+      }
+      return fetch(request, { cache: isCodeAsset ? 'no-cache' : 'default' }).then((res) => {
         if (res && res.ok && res.type === 'basic') {
-          const copy = res.clone();
-          caches
-            .open(RUNTIME_CACHE)
-            .then(async (cache) => {
-              await cache.put(request, copy);
-              await trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
-            })
-            .catch(() => {});
+          const ct = res.headers.get('content-type') || '';
+          if (!isCodeAsset || !ct.includes('text/html')) {
+            const copy = res.clone();
+            caches
+              .open(RUNTIME_CACHE)
+              .then(async (cache) => {
+                await cache.put(request, copy);
+                await trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
+              })
+              .catch(() => {});
+          }
         }
         return res;
       });
