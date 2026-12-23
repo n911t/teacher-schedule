@@ -1,6 +1,6 @@
 {
-  "version": "202612211254-c5ac8acbdb",
-  "generatedAt": "2026-12-21T12:54:06.591Z",
+  "version": "202612232328-10212678c8",
+  "generatedAt": "2026-12-23T23:28:20.631Z",
   "assets": [
     "cairo-arabic-400-normal-CAYwymWN.woff",
     "cairo-arabic-400-normal-DN15VWMM.woff2",
@@ -26,10 +26,10 @@
     "cairo-latin-ext-600-normal-DuRnqffh.woff2",
     "cairo-latin-ext-700-normal-Cscux539.woff2",
     "cairo-latin-ext-700-normal-htXca11Z.woff",
+    "index-Bawr-caM.js",
     "index-vTAhWIyS.css",
-    "index-wUQdtdb3.js",
-    "web-7hKkeu5E.js",
-    "web-DcA1jGTY.js",
-    "web-zZh12ApE.js"
+    "web-BfyqGZ18.js",
+    "web-CdPBHrP9.js",
+    "web-a0nR2S_f.js"
   ]
 }
