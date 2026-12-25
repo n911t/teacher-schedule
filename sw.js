@@ -1,4 +1,4 @@
-const BUILD_VERSION = '202612240018-3d7c6e5533';
+const BUILD_VERSION = '202612252109-68f5982148';
 const SHELL_CACHE = `teacher-pwa-shell-${BUILD_VERSION}`;
 const RUNTIME_CACHE = `teacher-pwa-runtime-${BUILD_VERSION}`;
 const MAX_RUNTIME_ENTRIES = 60;
